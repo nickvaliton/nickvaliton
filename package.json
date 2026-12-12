@@ -1,0 +1,13 @@
+{
+  "name": "nickvaliton",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && npx --yes wrangler@4 dev"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
