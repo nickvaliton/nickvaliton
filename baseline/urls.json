@@ -1,0 +1,9 @@
+{
+  "_readme": "URLs live on nickvaliton.com before the Astro rebuild (Dec 2026). The SEO checks fail if any of them stops serving or 301ing.",
+  "pages": [
+    { "path": "/" },
+    { "path": "/Nick_Valiton_Resume.pdf" },
+    { "path": "/headshot.jpg" },
+    { "path": "/lne-preview.png" }
+  ]
+}

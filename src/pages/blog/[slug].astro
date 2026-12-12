@@ -1,0 +1,78 @@
+---
+// Blog post template: src/content/posts/<slug>.md -> /blog/<slug>/
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Contact from '../../components/Contact.astro';
+import { graph, person, PERSON_ID, SITE } from '../../data/site';
+import { getPosts, postUrl, formatDate, type Post } from '../../data/posts';
+import '../../styles/blog.css';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { data } = post;
+const { Content } = await render(post);
+const url = `${SITE.url}${postUrl(post)}`;
+const title = data.seoTitle ?? `${data.title} | Nick Valiton`;
+const ogImage = data.image
+  ? new URL((await getImage({ src: data.image, width: 1200, format: 'jpg' })).src, SITE.url).href
+  : SITE.ogImage;
+
+const jsonLd = graph(
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: data.title,
+    description: data.description,
+    url,
+    mainEntityOfPage: url,
+    image: ogImage,
+    datePublished: data.date.toISOString(),
+    dateModified: (data.updated ?? data.date).toISOString(),
+    inLanguage: 'en-US',
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` },
+      { '@type': 'ListItem', position: 3, name: data.title, item: url },
+    ],
+  },
+  person,
+);
+---
+
+<BaseLayout
+  title={title}
+  description={data.description}
+  ogTitle={data.title}
+  ogType="article"
+  ogImage={ogImage}
+  jsonLd={jsonLd}
+  published={data.date}
+  modified={data.updated}
+>
+  <Nav />
+  <main class="page-shell">
+    <article class="post">
+      <p class="post-crumbs"><a href="/blog/">Blog</a></p>
+      <h1 class="page-title">{data.title}</h1>
+      <p class="post-date">
+        <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+        {data.updated && <span> · Updated {formatDate(data.updated)}</span>}
+        {data.draft && <span class="draft-badge">Draft (preview only)</span>}
+      </p>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+  </main>
+  <Contact />
+</BaseLayout>

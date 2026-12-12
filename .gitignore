@@ -1,4 +1,8 @@
 node_modules/
 dist/
+.astro/
 .wrangler/
+.lighthouseci/
+.env
+.env.*
 .DS_Store
