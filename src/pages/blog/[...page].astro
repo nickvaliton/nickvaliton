@@ -1,0 +1,54 @@
+---
+// Blog index at /blog/. Generated only when there is at least one post to show
+// (drafts count on preview builds), so production has no empty blog page.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Contact from '../../components/Contact.astro';
+import { graph, PERSON_ID, SITE } from '../../data/site';
+import { getPosts, postUrl, formatDate } from '../../data/posts';
+import '../../styles/blog.css';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.length ? [{ params: { page: undefined }, props: { posts } }] : [];
+}
+
+const { posts } = Astro.props;
+const title = 'Blog: SEO and AI Search | Nick Valiton';
+const description =
+  'Notes from Nick Valiton on SEO, AI search, answer engines and measuring brand visibility in AI Overviews and ChatGPT.';
+const jsonLd = graph({
+  '@type': 'CollectionPage',
+  '@id': `${SITE.url}/blog/#webpage`,
+  url: `${SITE.url}/blog/`,
+  name: title,
+  description,
+  inLanguage: 'en-US',
+  author: { '@id': PERSON_ID },
+  hasPart: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}${postUrl(p)}` })),
+});
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <Nav />
+  <main class="page-shell">
+    <p class="section-label">Blog</p>
+    <h1 class="page-title">SEO and AI search, in practice</h1>
+    <p class="page-intro">What I'm learning about how search is changing, how to measure it, and what to do about it.</p>
+    <ul class="post-list">
+      {
+        posts.map((post) => (
+          <li class="post-item">
+            <p class="post-date">
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              {post.data.draft && <span class="draft-badge">Draft (preview only)</span>}
+            </p>
+            <h2 class="post-item-title"><a href={postUrl(post)}>{post.data.title}</a></h2>
+            <p class="post-item-desc">{post.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <Contact />
+</BaseLayout>

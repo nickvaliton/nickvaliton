@@ -1,0 +1,241 @@
+---
+// Home page. Copy and markup ported 1:1 from the original index.html.
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+import { graph, person, profilePage } from '../data/site';
+import headshot from '../assets/headshot.jpg';
+import lnePreview from '../assets/lne-preview.png';
+
+const title = 'Nick Valiton: Associate Director, SEO & Agency Growth | AI Search';
+const description =
+  'Nick Valiton is an Associate Director of SEO & Agency Growth based in Cambridge, MA, leading AI search strategy and measurement across AI Overviews, ChatGPT, and answer engines, plus organic growth, content strategy, and business development.';
+const shareDescription =
+  'Nick Valiton leads AI search strategy and measurement across AI Overviews, ChatGPT, and answer engines, alongside organic growth and content strategy. Based in Cambridge, MA.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogDescription={shareDescription}
+  ogType="profile"
+  jsonLd={graph(profilePage, person)}
+>
+  <Fragment slot="head">
+    <meta property="profile:first_name" content="Nick" />
+    <meta property="profile:last_name" content="Valiton" />
+  </Fragment>
+
+  <Nav home />
+
+<main>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <span class="hero-eyebrow">Associate Director, SEO & Agency Growth · Cambridge, MA</span>
+    <h1 class="hero-name">Nick<br>Valiton</h1>
+    <p class="hero-tagline">Helping brands get found, and cited, as search shifts from blue links to AI answers. I lead AI search strategy and measurement across AI Overviews, ChatGPT, and the next generation of answer engines.</p>
+    <div class="hero-actions">
+      <a href="/Nick_Valiton_Resume.pdf" download class="btn btn-primary">Download Resume</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <Image src={headshot} alt="Nick Valiton" class="hero-photo" widths={[380, 760]} sizes="(max-width: 768px) 100vw, 380px" loading="eager" fetchpriority="high" />
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">About</p>
+        <h2 class="section-title">Strategist. Marketer.<br>Builder.</h2>
+        <div class="about-body">
+          <p>I'm a search marketer with <strong>6+ years of experience</strong> helping enterprise clients and growing brands earn visibility in an increasingly AI-driven search landscape. My work sits at the crossroads of strategy, content, and data, translating complex signals into clear paths to growth.</p>
+          <p>Currently serving as <strong>Associate Director of SEO & Agency Growth at Synapse SEM</strong> in Boston, where I partner with the agency founder to drive new business across SEO, PPC, and Social, while leading a team of analysts and directing strategy for 12+ clients. Much of my focus is on <strong>AI search</strong>: helping clients understand, measure, and win visibility in AI Overviews, ChatGPT, and other answer engines. I've also written two industry eBooks on the role of AI in SEO, because understanding what's changing matters as much as executing on it.</p>
+          <p>Outside of work, I volunteer on the Executive Board of the <strong>Heart of New England Council, Scouting America</strong>, and spend my time on the things that keep me grounded. More on that below.</p>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Years in SEO & digital strategy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">12+</div>
+          <div class="stat-label">Active client accounts managed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">+20%</div>
+          <div class="stat-label">Revenue growth, net new agency business</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">+25%</div>
+          <div class="stat-label">Revenue growth from existing clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI SEARCH -->
+<section class="ai-search" id="ai-search">
+  <div class="section-inner">
+    <p class="section-label">Specialty</p>
+    <h2 class="section-title">Leading the shift to AI search</h2>
+    <p class="ai-search-intro">Search is being rewritten. As <strong>AI Overviews, ChatGPT, and answer engines</strong> reshape how people find information, the brands that win are the ones being understood and cited by AI, not just ranked. This is the work I love most: helping organizations <strong>measure their AI visibility, earn citations, and turn AI search into a growth channel</strong>.</p>
+
+    <div class="ai-grid">
+      <div class="ai-card">
+        <p class="ai-card-eyebrow">Strategy & AEO</p>
+        <h3 class="ai-card-title">AI Search & Answer Engine Optimization</h3>
+        <p class="ai-card-desc">Positioning brands to be surfaced, summarized, and cited across Google's AI Overviews, ChatGPT, and emerging answer engines, translating how generative search actually works into a concrete plan.</p>
+      </div>
+      <div class="ai-card">
+        <p class="ai-card-eyebrow">Measurement & Reporting</p>
+        <h3 class="ai-card-title">AI Visibility Measurement</h3>
+        <p class="ai-card-desc">Built automated AI-visibility reporting with <strong>SerpAPI</strong> to track brand mentions and citations across AI engines, and standardized <strong>Looker Studio</strong> dashboards that unify SEO, PPC, and AI search performance.</p>
+      </div>
+      <div class="ai-card">
+        <p class="ai-card-eyebrow">Services & Growth</p>
+        <h3 class="ai-card-title">Integrated AI/SEO Services</h3>
+        <p class="ai-card-desc">Designed and led the rollout of integrated AI/SEO services to existing clients, driving an average <strong>+25% revenue upsell</strong> and bringing AI search measurement into everyday account work.</p>
+      </div>
+      <div class="ai-card">
+        <p class="ai-card-eyebrow">Thought Leadership</p>
+        <h3 class="ai-card-title">Two eBooks on AI in SEO</h3>
+        <p class="ai-card-desc">Researched and authored <strong>two agency eBooks</strong> on the role of AI in SEO, covering measurement and optimization techniques across Google's AI Overviews, ChatGPT, and other AI engines.</p>
+      </div>
+    </div>
+
+    <div class="ai-cta">
+      <p class="ai-cta-text">Curious how your brand shows up in AI search?
+        <span>Whether you're an in-house team trying to measure AI visibility or a brand that wants to be cited by the next generation of search, I'd love to talk.</span>
+      </p>
+      <a href="#contact" class="btn btn-primary">Start a conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Where I've worked</h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">2023 – Present</div>
+          <div class="exp-company">Synapse SEM</div>
+          <div class="exp-location">Boston, MA</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Associate Director, SEO & Agency Growth</div>
+          <p class="exp-desc">Promoted to lead SEO & AI Search strategy and agency growth, partnering directly with the founder to drive revenue and sign new clients across SEO, AEO, PPC, and Social. Direct SEO & AI Search strategy for 12+ clients, leading a team of 6 analysts. Improved client page 1 rankings by 108% YoY. Developed a YouTube SEO service driving $8k+ in incremental MRR. Built and standardized Looker Studio reporting dashboards across SEO, PPC, and AI Search. Authored two eBooks on AI in SEO and rolled out integrated AI/SEO services with an average +25% revenue upsell.</p>
+          <div class="exp-tags">
+            <span class="tag">Business Development</span>
+            <span class="tag">AI Search</span>
+            <span class="tag">Content Strategy</span>
+            <span class="tag">Team Leadership</span>
+            <span class="tag">Looker Studio</span>
+            <span class="tag">Local SEO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">2025 – Present</div>
+          <div class="exp-company">Heart of New England Council, Scouting America</div>
+          <div class="exp-location">Rutland, MA</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">VP of Marketing & Communications</div>
+          <p class="exp-desc">Executive Board Member and Alumni Association Chair. Leading strategic marketing and internal communications for central Massachusetts Scouting programs. Managing a 5-member committee executing cross-channel campaigns targeting 10% YoY membership growth.</p>
+          <div class="exp-tags">
+            <span class="tag">Nonprofit Marketing</span>
+            <span class="tag">Board Leadership</span>
+            <span class="tag">Community Engagement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-period">2019 – 2023</div>
+          <div class="exp-company">Digitas</div>
+          <div class="exp-location">Boston, MA</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Intern → Analyst → Senior Analyst</div>
+          <p class="exp-desc">Led SEO strategy and audits for 3+ enterprise clients. Secured $200k in agency revenue by developing an SEO scope proposal for a global vitamin brand. Selected to represent the agency in the 2022 Institute of Advanced Advertising Studies Program.</p>
+          <div class="exp-tags">
+            <span class="tag">Enterprise SEO</span>
+            <span class="tag">Technical Audits</span>
+            <span class="tag">Business Development</span>
+            <span class="tag">Stakeholder Presentations</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section class="project" id="project">
+  <div class="section-inner">
+    <p class="section-label">Featured Project</p>
+    <h2 class="section-title">Built from scratch</h2>
+    <div class="project-card">
+      <div>
+        <p class="project-label">Side Project · Ongoing</p>
+        <h3 class="project-title">Lighthouse New England</h3>
+        <p class="project-desc">A passion project born from years of photographing New England lighthouses. I built and manage lighthousenewengland.com, a resource for lighthouse history, photography, and travel across the six-state region. Equal parts hobby and proof of concept for the SEO and content principles I apply professionally.</p>
+        <a href="https://lighthousenewengland.com" target="_blank" rel="noopener" class="btn btn-primary">Visit the site ↗</a>
+      </div>
+      <div class="project-preview">
+        <Image src={lnePreview} alt="Lighthouse New England website screenshot" widths={[560, 1120]} sizes="(max-width: 768px) 100vw, 540px" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND WORK -->
+<section class="beyond" id="beyond">
+  <div class="section-inner">
+    <p class="section-label">Beyond Work</p>
+    <h2 class="section-title">What keeps me grounded</h2>
+    <p class="beyond-intro">The best ideas rarely show up at a desk. When I'm not working, you'll usually find me outside, working with my hands, or chasing a better round.</p>
+    <div class="hobby-grid">
+      <div class="hobby-card">
+        <div class="hobby-num">01</div>
+        <h3 class="hobby-title">Camping</h3>
+        <p class="hobby-desc">A lifelong Scout at heart, happiest with a pack on and a trail ahead. Long weekends in the White Mountains and across New England's backcountry.</p>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-num">02</div>
+        <h3 class="hobby-title">Bonsai</h3>
+        <p class="hobby-desc">An exercise in patience and the long view. Tending bonsai is slow, deliberate work: equal parts horticulture and restraint.</p>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-num">03</div>
+        <h3 class="hobby-title">Guitar</h3>
+        <p class="hobby-desc">Six strings and a quiet evening. Playing guitar is how I step away from screens and reset.</p>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-num">04</div>
+        <h3 class="hobby-title">Golf</h3>
+        <p class="hobby-desc">A standing excuse to be outside and a little competitive. Always chasing a better round, and a quieter back nine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+  <Contact />
+</BaseLayout>

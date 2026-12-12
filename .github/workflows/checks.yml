@@ -1,0 +1,84 @@
+# Guardrails on every pull request (and on main after merge).
+# SEO checks: scripts/seo-checks.mjs, rules and known exceptions in seo-checks.config.json.
+# Lighthouse: lighthouserc.json, mobile, 3 runs, home page budgets.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  seo:
+    name: SEO checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Build the target branch (to catch removed URLs)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          git worktree add ../base FETCH_HEAD
+          cd ../base
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npm run build
+      - name: Run SEO checks
+        env:
+          BASE_ARG: ${{ github.event_name == 'pull_request' && '--base ../base/dist' || '' }}
+        run: node scripts/seo-checks.mjs dist $BASE_ARG
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse CI (mobile, 3 runs per page)
+        run: npx --yes @lhci/cli@0.17.0 autorun
+      - name: Scores to job summary
+        if: always()
+        run: |
+          node -e '
+            const fs = require("fs");
+            const f = ".lighthouseci/reports/manifest.json";
+            if (!fs.existsSync(f)) process.exit(0);
+            const pct = (v) => Math.round(v * 100);
+            let md = "## Lighthouse (mobile, median of 3)\n| Page | Perf | A11y | Best practices | SEO |\n| --- | --- | --- | --- | --- |\n";
+            for (const r of JSON.parse(fs.readFileSync(f, "utf8")).filter((r) => r.isRepresentativeRun)) {
+              const s = r.summary;
+              md += `| ${new URL(r.url).pathname} | ${pct(s.performance)} | ${pct(s.accessibility)} | ${pct(s["best-practices"])} | ${pct(s.seo)} |\n`;
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+            console.log(md);
+          '
+      - name: Save reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 14

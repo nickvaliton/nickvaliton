@@ -1,0 +1,100 @@
+---
+// Every page uses this layout. It owns <head>: title, meta description,
+// canonical, robots, Open Graph, Twitter card, JSON-LD, fonts and analytics.
+import { SITE } from '../data/site';
+import { getPosts } from '../data/posts';
+import '../styles/global.css';
+
+interface Props {
+  title: string; // full <title>
+  description: string; // meta description
+  ogTitle?: string; // defaults to title
+  ogDescription?: string; // defaults to description
+  ogType?: 'website' | 'profile' | 'article';
+  ogImage?: string; // absolute URL; defaults to the headshot
+  jsonLd?: object;
+  noindex?: boolean;
+  published?: Date;
+  modified?: Date;
+}
+
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogDescription = description,
+  ogType = 'website',
+  ogImage = SITE.ogImage,
+  jsonLd,
+  noindex = false,
+  published,
+  modified,
+} = Astro.props;
+
+const hasPosts = (await getPosts()).length > 0;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const robots = noindex ? 'noindex, follow' : 'index, follow';
+const favicon =
+  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234f6e54'/><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='bold' fill='%23ffffff'>NV</text></svg>";
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={robots} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={SITE.locale} />
+    <slot name="head" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    {hasPosts && <link rel="alternate" type="application/rss+xml" title="Nick Valiton: Blog" href="/rss.xml" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    {
+      SITE.ga4 && (
+        <script is:inline define:vars={{ ga: SITE.ga4, host: SITE.productionHost }}>
+          if (location.hostname === host) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga;
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', ga);
+          }
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,114 @@
+/* Blog index, posts and the 404 page. Uses the tokens in global.css. */
+.page-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 9rem 2.5rem 6rem;
+}
+
+.page-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+
+.page-intro {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+.not-found .page-intro { margin-bottom: 2rem; }
+
+/* Index */
+.post-list { list-style: none; border-top: 1px solid var(--border); }
+
+.post-item {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.post-item-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+.post-item-title a { color: var(--text); text-decoration: none; }
+.post-item-title a:hover { color: var(--accent-dark); }
+
+.post-item-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+
+.draft-badge {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 100px;
+  background: #fbe9c6;
+  color: #6b4e12;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* Post */
+.post-crumbs { font-size: 0.8rem; margin-bottom: 1rem; }
+.post-crumbs a {
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.post .post-date { margin-bottom: 2.5rem; }
+
+.prose { font-size: 1.075rem; line-height: 1.8; color: var(--text); }
+.prose > * + * { margin-top: 1.25rem; }
+.prose h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-top: 2.75rem;
+}
+.prose h3 { font-size: 1.2rem; font-weight: 500; margin-top: 2rem; }
+.prose a { color: var(--accent-dark); text-underline-offset: 2px; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose li + li { margin-top: 0.4rem; }
+.prose strong { font-weight: 500; }
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+}
+.prose code {
+  font-size: 0.9em;
+  background: var(--bg-alt);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+.prose pre {
+  background: var(--text);
+  color: var(--bg);
+  padding: 1.25rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+}
+.prose pre code { background: none; padding: 0; }
+.prose img { max-width: 100%; height: auto; border-radius: 6px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.prose th, .prose td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
+.prose th { font-weight: 500; }
+
+@media (max-width: 768px) {
+  .page-shell { padding: 8rem 1.25rem 4rem; }
+}

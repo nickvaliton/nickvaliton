@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<BaseLayout title="Page not found | Nick Valiton" description="This page does not exist. Head back to nickvaliton.com for Nick Valiton's work in SEO and AI search." noindex>
+  <Nav />
+  <main class="page-shell not-found">
+    <p class="section-label">404</p>
+    <h1 class="page-title">Page not found</h1>
+    <p class="page-intro">That page doesn't exist.</p>
+    <a href="/" class="btn btn-primary">Back to the home page</a>
+  </main>
+  <Contact />
+</BaseLayout>

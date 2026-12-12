@@ -1,0 +1,27 @@
+---
+// Fixed top nav. On the home page links are in-page anchors (#about); on other
+// pages they point back to the home page sections (/#about).
+import { getPosts } from '../data/posts';
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const prefix = home ? '' : '/';
+const hasPosts = (await getPosts()).length > 0;
+const sections = [
+  ['about', 'About'],
+  ['ai-search', 'AI Search'],
+  ['experience', 'Experience'],
+  ['beyond', 'Beyond Work'],
+];
+---
+
+<nav>
+  <a href={home ? '#' : '/'} class="nav-logo">Nick Valiton</a>
+  <ul class="nav-links">
+    {sections.map(([id, label]) => <li><a href={`${prefix}#${id}`}>{label}</a></li>)}
+    {hasPosts && <li><a href="/blog/">Blog</a></li>}
+    <li><a href={`${prefix}#contact`}>Contact</a></li>
+  </ul>
+</nav>
