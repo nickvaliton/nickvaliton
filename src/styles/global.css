@@ -8,6 +8,7 @@
   --text-muted: #6b6560;
   --accent: #6b8f71;
   --accent-dark: #4f6e54;
+  --accent-darker: #3e5842; /* hover for dark-green buttons */
   --border: #dedad2;
   --white: #ffffff;
 }
@@ -126,11 +127,11 @@ nav {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-dark); /* white text needs 4.5:1; --accent is 3.6:1 */
   color: var(--white);
 }
 
-.btn-primary:hover { background: var(--accent-dark); }
+.btn-primary:hover { background: var(--accent-darker); }
 
 .btn-outline {
   background: transparent;
@@ -391,11 +392,11 @@ section {
 }
 
 .btn-contact-primary {
-  background: var(--accent);
+  background: var(--accent-dark);
   color: var(--white);
 }
 
-.btn-contact-primary:hover { background: var(--accent-dark); }
+.btn-contact-primary:hover { background: var(--accent-darker); }
 
 .btn-contact-outline {
   background: transparent;
@@ -412,17 +413,17 @@ footer {
   justify-content: space-between;
   align-items: center;
   font-size: 0.8rem;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.55); /* 0.35 was 3.2:1 on the dark background */
   max-width: 1200px;
   margin: 0 auto;
 }
 
 footer a {
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.55);
   text-decoration: none;
 }
 
-footer a:hover { color: rgba(255,255,255,0.7); }
+footer a:hover { color: rgba(255,255,255,0.85); }
 
 /* AI SEARCH (featured specialty) */
 .ai-search {
@@ -534,7 +535,7 @@ footer a:hover { color: rgba(255,255,255,0.7); }
 .hobby-card .hobby-num {
   font-family: 'DM Serif Display', serif;
   font-size: 0.95rem;
-  color: var(--accent);
+  color: var(--accent-dark);
   margin-bottom: 0.9rem;
 }
 

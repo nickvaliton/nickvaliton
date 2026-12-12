@@ -1,5 +1,5 @@
 {
-  "_readme": "Rules for scripts/seo-checks.mjs. knownIssues are inherited from the original hand-written page and kept for the 1:1 rebuild. Only add an exception with Nick's OK; remove it once fixed.",
+  "_readme": "Rules for scripts/seo-checks.mjs. knownIssues list accepted exceptions (none as of Dec 2026). Only add an exception with Nick's OK; remove it once fixed.",
   "site": "https://nickvaliton.com",
   "baselineCrawl": "baseline/urls.json",
   "titleMax": 60,
@@ -7,8 +7,8 @@
   "descriptionMax": 160,
   "noindexAllowed": ["/404"],
   "knownIssues": {
-    "longTitles": ["/"],
-    "descriptionLength": ["/"],
+    "longTitles": [],
+    "descriptionLength": [],
     "duplicateTitles": [],
     "duplicateDescriptions": [],
     "missingDescriptions": []

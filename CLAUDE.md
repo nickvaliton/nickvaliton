@@ -48,8 +48,7 @@ blog-topics.md).
    the same PR. The URLs in `baseline/urls.json` must keep working.
 2. Never add `noindex` or remove a canonical unless Nick asks.
 3. Every page has exactly one H1, a unique `<title>` (60 characters or less)
-   and a unique meta description (50-160 characters). The home page's long
-   title and description are inherited known issues (`seo-checks.config.json`).
+   and a unique meta description (50-160 characters).
 4. Internal links are relative with a trailing slash (`/blog/`), never
    `https://nickvaliton.com/...`.
 5. When the title or role changes, update the home copy, `<title>`, meta and
@@ -75,7 +74,7 @@ blog-topics.md).
   title and description length and uniqueness, schema per page type, alt text,
   broken or slashless internal links, sitemap coverage, protected URLs, and in
   PRs every URL on the target branch still serving or 301ing) and Lighthouse
-  (mobile, home page: performance 90, accessibility 90, best practices and SEO
+  (mobile, home page: performance 90, accessibility, best practices and SEO
   100).
 
 ## Workflow
