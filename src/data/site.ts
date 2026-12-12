@@ -10,7 +10,7 @@ export const SITE = {
   locale: 'en_US',
   // GA4 measurement ID (G-XXXXXXXXXX). Empty = no analytics tag on the page.
   // Loads only on the production hostname, so previews and local dev are not counted.
-  ga4: '',
+  ga4: 'G-5SP2BFLTEY',
   // Default social share image (kept at its original URL in public/).
   ogImage: 'https://nickvaliton.com/headshot.jpg',
 };
