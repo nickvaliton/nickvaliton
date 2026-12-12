@@ -1,0 +1,25 @@
+// Cloudflare Workers static assets config. The site is fully static: no Worker
+// script, just the files the build copies into dist/. Workers Builds runs
+// `npm run build` first (dashboard build command), then deploys:
+//   main            -> npx wrangler deploy  (production)
+//   other branches  -> npx wrangler preview (preview URL, served with noindex)
+// Production is the nickvaliton.com custom domain. www -> apex and HTTP -> HTTPS
+// are Cloudflare zone settings (Redirect Rule, Always Use HTTPS), not Worker config.
+{
+  "name": "nickvaliton",
+  "compatibility_date": "2026-11-01",
+  // Production hostname. The custom domain creates and owns the apex DNS record.
+  // Attaching it fails (409) while the old GitHub Pages A records exist: delete
+  // those first at cutover.
+  "routes": [{ "pattern": "nickvaliton.com", "custom_domain": true }],
+  // No copy on workers.dev: it would be an indexable duplicate of the live site.
+  "workers_dev": false,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    // Serve dist/404.html with a 404 status for unknown URLs
+    "not_found_handling": "404-page"
+  },
+  "previews": {}
+}
